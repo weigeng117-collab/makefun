@@ -1,0 +1,26 @@
+{
+  "agents": [
+    {
+      "bcId": "bc-01a2301a-fb3b-7850-9382-18af70761f23",
+      "name": "Make.fun 迷你跳棋引擎",
+      "branchName": "cursor/tiny-checkers-engine-1f23",
+      "repoUrl": "github.com/weigeng117-collab/makefun",
+      "status": "RUNNING",
+      "setupStatus": null,
+      "source": "mobile",
+      "visibility": "user",
+      "originalModelName": "default",
+      "owningUser": 527053976,
+      "owningServiceAccount": null,
+      "isArchived": false,
+      "isKilled": false,
+      "createdAtMs": 1796103407517,
+      "updatedAtMs": 1796108639062,
+      "lastMessageActivityAtMs": 1796108636748,
+      "privateWorkerId": null,
+      "usePrivateWorker": false,
+      "sourceDetails": null,
+      "url": "https://cursor.com/agents/bc-01a2301a-fb3b-7850-9382-18af70761f23"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "bcId": "bc-01a2301a-fb3b-7850-9382-18af70761f23",
+  "count": 5,
+  "events": [
+    {
+      "publicId": "3be6fd1b-ed49-11f1-9d9d-061a5d84da8f",
+      "createdAtMs": 1796103421857,
+      "category": "agent_run",
+      "logLevel": "warn",
+      "kind": "mcp_auth_error",
+      "title": "MCP authentication failed for \"Outlook\"",
+      "detail": "Cursor couldn't sign in to \"Outlook\", so its tools were skipped and the run continued without them. Reconnect it under Integrations in your dashboard to restore access."
+    },
+    {
+      "publicId": "3c164f19-ed49-11f1-ab9a-327d97ef526e",
+      "createdAtMs": 1796103422167,
+      "category": "agent_run",
+      "logLevel": "warn",
+      "kind": "mcp_auth_error",
+      "title": "MCP authentication failed for \"Figma\"",
+      "detail": "Cursor couldn't sign in to \"Figma\", so its tools were skipped and the run continued without them. Reconnect it under Integrations in your dashboard to restore access."
+    },
+    {
+      "publicId": "bcab85f6-ed4e-11f1-aeb9-9a36151fbf0e",
+      "createdAtMs": 1796105785377,
+      "category": "agent_run",
+      "logLevel": "info",
+      "kind": "pr_created",
+      "title": "Pull request created",
+      "detail": "#6 · cursor/tiny-checkers-engine-1f23 into main",
+      "linkUrl": "https://github.com/weigeng117-collab/makefun/pull/6"
+    },
+    {
+      "publicId": "61c0dbd6-ed55-11f1-a67c-66bbf8cb1e44",
+      "createdAtMs": 1796108639321,
+      "category": "agent_run",
+      "logLevel": "warn",
+      "kind": "mcp_auth_error",
+      "title": "MCP authentication failed for \"Outlook\"",
+      "detail": "Cursor couldn't sign in to \"Outlook\", so its tools were skipped and the run continued without them. Reconnect it under Integrations in your dashboard to restore access."
+    },
+    {
+      "publicId": "61ec1c0b-ed55-11f1-bdf6-5a1ea45f8b17",
+      "createdAtMs": 1796108639604,
+      "category": "agent_run",
+      "logLevel": "warn",
+      "kind": "mcp_auth_error",
+      "title": "MCP authentication failed for \"Figma\"",
+      "detail": "Cursor couldn't sign in to \"Figma\", so its tools were skipped and the run continued without them. Reconnect it under Integrations in your dashboard to restore access."
+    }
+  ]
+}
