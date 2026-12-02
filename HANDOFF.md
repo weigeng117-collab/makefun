@@ -9,13 +9,13 @@
 - Prize pool: **175 USDC**, 50 paid places; first prize 35 USDC.
 - Entry deadline: **2026-12-02 12:00:00 UTC / 2026-12-02 20:00:00 Asia/Shanghai**.
 - Final hidden draw starts: 2026-12-02 12:10 UTC. Published result due: 2026-12-23 12:10 UTC.
-- Local practice: **715,552**, 10/10 independently confirmed solved. Details and limits are in `README.md`.
-- Official Docker dry run: **715,552**, deterministic replay reproduced; two executions **16.894 / 17.435 seconds**, local `prize_eligible=true`. This is not a platform submission or final eligibility decision.
-- Status: code and tests delivered for review; **no platform submission has been made by Codex**.
+- Local practice: **766,269**, with 10/10 independently confirmed solved. Details are in `README.md`.
+- Official local Docker grade: **766,269**, output reproduced byte for byte. The two executions took **43.044 / 37.488 seconds**. The grader reported `prize_eligible=true` locally and flagged `wall_budget_over_half`.
+- Status: this revision is awaiting Muse/Nova review and a decision on whether to replace the submitted version.
 
 ## Existing entry: preserve the submission decision
 
-The account already has a 684,838-point practice entry according to Issue #2. The current rules explicitly say the most recent submission replaces the earlier entry. This candidate exceeds that practice score by 30,714, but a practice improvement is not a guarantee on the new hidden final set. Muse/Nova should rerun the official check and decide whether the candidate is worth replacing the current entry before submitting.
+The public development leaderboard lists the account's [715,552-point entry](https://make.fun/s/01a22f8c-7ed4-73d6-ae34-1c90a0b1b557). The current rule is `Force_Last`, so a new submission replaces it. This candidate scores 50,717 more on the published practice set and uses a larger search budget. The final runs on fresh hidden cubes. Review the timing results, rerun the official check, and decide whether to replace the current entry before the deadline.
 
 ## Files and reviewed revision
 
@@ -59,7 +59,7 @@ node "$RUBIKS_KIT/cli/makefun.mjs" check \
 
 ## Account and repository prerequisites
 
-Latest official requirements were checked on 2026-12-01. Entry is free and transcripts are optional; all transcript/thinking gates are disabled. Do not manufacture or upload reconstructed development logs.
+The official requirements were last checked on 2026-12-02. Entry is free and transcripts are optional.
 
 This GitHub repository was created on 2026-11-30, after the competition opened on 2026-11-29 at 12:00 UTC. Its entry must have an OSI-approved license and a tree of at most 1,048,576 bytes. The runtime is Node 22, 1 CPU, 512 MiB, 60 seconds total for all ten cubes, no network or installation, with identical output bytes on two executions.
 
