@@ -5,7 +5,12 @@ const EMPTY = 1;
 const FILLED = 2;
 const UNKNOWN = EMPTY | FILLED;
 
-export function solve(source) {
+const SET_WORK = 2_200_000_000;
+const FIRST_ATTEMPTS = 3;
+const LAST_ATTEMPT = 10;
+const attemptCount = cells => cells > 3000 ? LAST_ATTEMPT : cells > 900 ? 5 : 2;
+
+export function solve(source, work = { left: SET_WORK }, firstAttempt = 0, lastAttempt = LAST_ATTEMPT) {
   const [header, ...body] = source.trim().split(/\r?\n/);
   const [width, height] = header.split(/\s+/).map(Number);
   const clues = body.map(line => line.trim().split(/\s+/).map(Number).filter(Boolean));
@@ -23,6 +28,11 @@ export function solve(source) {
 
   // A state (cell, run) tries a blank or the next whole block plus its gap.
   // Record both transitions whenever the suffix is feasible.
+  function spend(amount) {
+    work.left -= amount;
+    if (work.left < 0) throw exhausted;
+  }
+
   function constrain(line, grid) {
     const indices = lines[line];
     const runs = clues[line];
@@ -31,7 +41,9 @@ export function solve(source) {
     for (const i of indices) key += grid[i];
     if (cache[line].has(key)) return cache[line].get(key);
     const stride = n + 1;
-    budget -= stride * (runs.length + 1);
+    const cost = stride * (runs.length + 1);
+    spend(cost);
+    budget -= cost;
     if (budget < 0) throw exhausted;
 
     const memo = new Uint8Array(stride * (runs.length + 1));
@@ -121,6 +133,10 @@ export function solve(source) {
         blank: new Uint8Array(n + 1),
       };
     });
+    // Charge a conservative bound for each full message sweep, including
+    // both line dynamic programs and per-cell floating-point work.
+    const sweepCost = models.reduce((sum, { n, runs, upper }) =>
+      sum + 4 * n + runs.length * (upper[0] + 1), 0);
     let sweeps;
     let sweepLimit;
     let seed = 761339841;
@@ -213,6 +229,7 @@ export function solve(source) {
       const iterations = first ? warmup : 1;
       if (sweeps + iterations > sweepLimit) return null;
       sweeps += iterations;
+      spend(iterations * sweepCost);
       for (let round = 0; round < iterations; round++) {
         const offset = attempt % 2 === 0 ? 0 : height;
         for (let line = 0; line < lineCount; line++) update((line + offset) % lineCount, grid);
@@ -277,7 +294,7 @@ export function solve(source) {
       [1100, 0.67, 1, 20, 1.6, 0.5],
       [1100, 0.58, 0.91, 32, 2.1, 1],
     ];
-    const count = cells > 3000 ? attempts.length : cells > 900 ? 5 : 2;
+    const count = Math.min(lastAttempt, attemptCount(cells));
     for (; attempt < count; attempt++) {
       const [limit, mix, scale, rounds, jitter, field] = attempts[attempt];
       sweepLimit = cells > 3000 ? limit : cells > 900 ? 650 : 240;
@@ -290,6 +307,7 @@ export function solve(source) {
         bias[i] = jitter ? random() * jitter : 0;
         prior[i] = field ? (random() - 0.5) * field : 0;
       }
+      if (attempt < firstAttempt) continue;
       const result = visit(start, unsettled, true);
       if (result) return result;
     }
@@ -306,11 +324,28 @@ export function solve(source) {
   }
 }
 
-const input = process.env.MAKEFUN_INPUT_DIR ?? '/input';
-const output = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-if (import.meta.main) {
-  for (const id of readdirSync(input).sort()) {
-    const { grid, width, height } = solve(readFileSync(join(input, id, 'puzzle.txt'), 'utf8'));
+export function solveSet(sources, work = { left: SET_WORK }) {
+  // Try every puzzle before spending the shared allowance on restarts.
+  const answers = sources.map(source => solve(source, work, 0, FIRST_ATTEMPTS));
+  for (let first = FIRST_ATTEMPTS; first < LAST_ATTEMPT && work.left > 0; first += 3) {
+    for (const [index, answer] of answers.entries()) {
+      const size = answer.width * answer.height;
+      if (!answer.grid && work.left > 0 && first < attemptCount(size)) {
+        answers[index] = solve(sources[index], work, first, first + 3);
+      }
+    }
+    if (answers.every(answer => answer.grid)) break;
+  }
+  return answers;
+}
+
+export function run() {
+  const input = process.env.MAKEFUN_INPUT_DIR ?? '/input';
+  const output = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+  const ids = readdirSync(input).sort();
+  const answers = solveSet(ids.map(id => readFileSync(join(input, id, 'puzzle.txt'), 'utf8')));
+  for (const [i, id] of ids.entries()) {
+    const { grid, width, height } = answers[i];
     // Preserve the required answer shape when the search budget runs out.
     const rows = [];
     for (let y = 0; y < height; y++) {
@@ -322,3 +357,5 @@ if (import.meta.main) {
     writeFileSync(join(output, id, 'solution.txt'), rows.join('\n') + '\n');
   }
 }
+
+if (import.meta.main) run();
